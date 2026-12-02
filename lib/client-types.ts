@@ -1,10 +1,16 @@
+import type { ModelAttachment } from './media';
+
 export type ChatRole = 'user' | 'assistant';
+
+/** مرفق في واجهة المستخدم: يحتوي dataUrl للمعاينة والبيانات المرسلة */
+export type UiAttachment = ModelAttachment;
 
 export type UiMessage = {
   id: string;
   role: ChatRole;
   content: string;
   createdAt: number;
+  attachments?: UiAttachment[];
   pending?: boolean;
   error?: boolean;
 };
@@ -17,9 +23,9 @@ export type Conversation = {
 };
 
 export const SUGGESTIONS = [
-  { icon: '📊', title: 'خطة عمل', prompt: 'اكتب لي خطة عمل مختصرة لمشروع تطبيق توصيل في صنعاء، مع دراسة المنافسين والتكاليف المتوقعة.' },
-  { icon: '✍️', title: 'كتابة محتوى', prompt: 'اكتب 5 منشورات تسويقية قصيرة لإنستغرام لمتجر عطور عربي، بلهجة خليجية بسيطة.' },
-  { icon: '💻', title: 'مساعدة برمجية', prompt: 'اشرح لي الفرق بين Server Components وClient Components في Next.js 15 مع مثال عملي.' },
+  { icon: '📷', title: 'حلّل صورة', prompt: 'حلّل هذه الصورة: صِف العناصر، واقرأ أي نص ظاهر فيها، ثم اقترح 3 أفكار عملية مرتبطة بها.', needsImage: true },
+  { icon: '📄', title: 'لخّص ملف PDF', prompt: 'لخّص لي هذا المستند في 10 نقاط، ثم استخرج أي أرقام أو تواريخ أو التزامات مهمة.', needsImage: true },
+  { icon: '🧾', title: 'اقرأ فاتورة', prompt: 'استخرج من هذه الفاتورة: أسماء الأصناف، الكميات، الأسعار، والمجموع النهائي في جدول Markdown.', needsImage: true },
   { icon: '🎓', title: 'تعلّم سريع', prompt: 'علّمني أساسيات التسويق الرقمي في 7 أيام بخطة يومية قصيرة وقابلة للتنفيذ.' }
 ];
 

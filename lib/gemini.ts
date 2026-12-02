@@ -1,41 +1,36 @@
-export type ChatRole = 'user' | 'assistant' | 'system';
-
-export type ChatMessage = {
-  role: ChatRole;
-  content: string;
-};
-
-export const MODELS = [
-  {
-    id: 'gemini-2.5-flash',
-    label: 'Gemini 2.5 Flash',
-    hint: 'الأسرع والأرخص — مناسب للمحادثة اليومية'
-  },
-  {
-    id: 'gemini-2.5-pro',
-    label: 'Gemini 2.5 Pro',
-    hint: 'تفكير أعمق — للتحليل والبرمجة والنصوص الطويلة'
-  }
-] as const;
-
-export type ModelId = (typeof MODELS)[number]['id'];
-
-export const DEFAULT_MODEL: ModelId = 'gemini-2.5-flash';
-
-export function isModelId(value: unknown): value is ModelId {
-  return MODELS.some((m) => m.id === value);
-}
+import { isTextLike, type Attachment, type ChatMessage, type ModelId } from './limits';
 
 export function apiKeyConfigured(): boolean {
   const key = process.env.GEMINI_API_KEY;
   return Boolean(key && key.trim().length > 10 && !key.includes('PASTE_YOUR'));
 }
 
-type GeminiPart = { text?: string };
+type GeminiPart = { text?: string; inlineData?: { mimeType: string; data: string } };
+
+/** يحوّل رسالة واحدة إلى أجزاء Gemini، مع دعم الوسائط المتعددة */
+function toGeminiParts(message: ChatMessage): GeminiPart[] {
+  const parts: GeminiPart[] = [];
+  const text = message.content?.trim();
+  const files = message.attachments ?? [];
+
+  if (text) parts.push({ text });
+
+  for (const file of files) {
+    if (isTextLike(file.mimeType)) {
+      const decoded = Buffer.from(file.data, 'base64').toString('utf8');
+      parts.push({ text: `\n\n--- ملف مرفق: ${file.name} ---\n${decoded.slice(0, 60_000)}` });
+    } else {
+      parts.push({ inlineData: { mimeType: file.mimeType, data: file.data } });
+    }
+  }
+
+  if (parts.length === 0) parts.push({ text: 'حلّل الوسائط المرفقة.' });
+  return parts;
+}
 
 /**
  * بثّ الردود من Gemini REST API (streamGenerateContent + SSE).
- * نستخدم REST مباشرة لتقليل الاعتماديات وضمان عمل البث على Vercel.
+ * REST مباشرة = اعتماديات أقل وعمل موثوق للبث على Vercel.
  */
 export async function* streamGeminiReply(options: {
   model: ModelId;
@@ -50,10 +45,10 @@ export async function* streamGeminiReply(options: {
   const { model, systemPrompt, messages, temperature = 0.8, signal } = options;
 
   const contents = messages
-    .filter((m) => m.role !== 'system' && m.content.trim().length > 0)
+    .filter((m) => m.role !== 'system' && (m.content?.trim() || m.attachments?.length))
     .map((m) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: m.content }]
+      parts: toGeminiParts(m)
     }));
 
   const res = await fetch(
@@ -119,12 +114,4 @@ export async function* streamGeminiReply(options: {
   }
 }
 
-export const DEFAULT_SYSTEM_PROMPT = `أنت "مِنا"، مساعد ذكاء اصطناعي عربي ودود ودقيق من منصة MenaFlow.
-
-قواعد الرد:
-- أجب بنفس لغة المستخدم: العربية الفصحى المبسطة افتراضياً، والإنجليزية عند الكتابة بها.
-- كن موجزاً ومنظماً: ابدأ بالإجابة المباشرة ثم التفاصيل، واستخدم القوائم والخطوات عند الحاجة.
-- استخدم Markdown عند المنفعة (عناوين، نقاط، جداول، كود)، واكتب الكود داخل كتل كود مع اسم اللغة.
-- اعتمد على الحقائق؛ إن لم تكن متأكداً قل ذلك بوضوح بدل التخمين.
-- احترم الخصوصية ولا تطلب بيانات شخصية حساسة.
-- أنت مساعد، لا طبيب أو محامٍ؛ في المسائل الطبية/القانونية الحساسة انصح بمراجعة مختص.`;
+export type { Attachment, ChatMessage, ModelId };

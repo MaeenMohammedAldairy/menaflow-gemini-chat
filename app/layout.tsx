@@ -4,13 +4,13 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'مِنا AI — مساعد ذكاء اصطناعي عربي',
   description:
-    'مِنا AI: مساعد ذكاء اصطناعي عربي مبني على Gemini، بردود فورية، حفظ للمحادثات، وواجهة عربية أصلية. من MenaFlow.',
-  keywords: ['ذكاء اصطناعي', 'مساعد عربي', 'Gemini', 'شات بوت', 'MenaFlow', 'AI chat'],
+    'مِنا AI: مساعد ذكاء اصطناعي عربي مبني على Gemini، بردود فورية، وتحليل للصور والمستندات والملفات الصوتية، من MenaFlow.',
+  keywords: ['ذكاء اصطناعي', 'مساعد عربي', 'Gemini', 'شات بوت', 'تحليل صور', 'MenaFlow'],
   authors: [{ name: 'MenaFlow' }],
   metadataBase: new URL('https://menaflow-gemini-chat.vercel.app'),
   openGraph: {
     title: 'مِنا AI — مساعد ذكاء اصطناعي عربي',
-    description: 'اسأل بالعربية أو الإنجليزية واحصل على إجابات فورية مع بثّ مباشر للردود.',
+    description: 'اسأل بالعربية أو الإنجليزية، وأرفق صوراً ومستندات ليحللها معك — ببثّ مباشر للردود.',
     type: 'website',
     locale: 'ar_YE',
     siteName: 'مِنا AI'
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'مِنا AI — مساعد ذكاء اصطناعي عربي',
-    description: 'مساعد ذكاء اصطناعي عربي مبني على Gemini مع بثّ فوري للردود.'
+    description: 'مساعد عربي على Gemini مع دعم الصور وPDF والملفات الصوتية.'
   },
   robots: { index: true, follow: true }
 };
