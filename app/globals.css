@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080b14;
+  --panel: #0c111f;
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(109, 94, 240, 0.22), transparent 60%),
+    radial-gradient(700px 500px at 5% 10%, rgba(61, 220, 151, 0.12), transparent 60%),
+    var(--bg);
+  color: #e8ecf8;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(109, 94, 240, 0.45);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.035] backdrop-blur-xl;
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow-400/70 disabled:cursor-not-allowed
+           disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-l from-glow-500 to-glow-400 text-white shadow-lg shadow-glow-600/30
+           hover:brightness-110 active:brightness-95;
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1
+           text-xs text-slate-300;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900/70 px-3.5 py-2.5 text-sm text-slate-100
+           placeholder:text-slate-500 focus:border-glow-400/70 focus:outline-none focus:ring-2
+           focus:ring-glow-500/30;
+  }
+}
+
+/* تنسيق Markdown للردود */
+.prose-chat {
+  line-height: 1.85;
+  word-break: break-word;
+}
+.prose-chat > * + * {
+  margin-top: 0.85rem;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+}
+.prose-chat h1 { font-size: 1.25rem; }
+.prose-chat h2 { font-size: 1.12rem; }
+.prose-chat h3 { font-size: 1rem; }
+.prose-chat ul,
+.prose-chat ol {
+  padding-inline-start: 1.4rem;
+}
+.prose-chat ul { list-style: disc; }
+.prose-chat ol { list-style: decimal; }
+.prose-chat li + li { margin-top: 0.3rem; }
+.prose-chat a {
+  color: #a99cff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-chat strong { color: #fff; font-weight: 700; }
+.prose-chat blockquote {
+  border-inline-start: 3px solid rgba(109, 94, 240, 0.6);
+  padding-inline-start: 0.9rem;
+  color: #b9c1d9;
+}
+.prose-chat code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.12rem 0.35rem;
+  border-radius: 6px;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+.prose-chat pre {
+  background: #070a12;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1rem;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+}
+.prose-chat pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.prose-chat table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.prose-chat th,
+.prose-chat td {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.5rem 0.7rem;
+  text-align: start;
+}
+.prose-chat th {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-inline-start: 3px;
+  vertical-align: -0.18em;
+  background: #a99cff;
+  border-radius: 2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
